@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    uses: statens-pensjonskasse/public-actions-library/.github/workflows/build-library-node.yaml@1b9bc926ff226735b12a58c287542d73dc49371d # v0.3.9
+    uses: statens-pensjonskasse/public-actions-library/.github/workflows/build-library-node.yaml@9280de9aefe1508ce28e2320e653a58a1f2e0294 # v0.3.12
     permissions:
       contents: write
       packages: write

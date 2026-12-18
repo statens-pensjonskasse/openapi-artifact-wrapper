@@ -62,7 +62,7 @@ jobs:
         with:
           fetch-depth: 0
       # node is preinstallled on ubuntu, but we need to reinstall to set up registry and org
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ inputs.node-version }}
           registry-url: ${{ inputs.npm-registry-url }}
@@ -95,7 +95,7 @@ jobs:
       - id: commit
         name: Commit and push changes
         if: steps.build.outputs.dirty == 'true'
-        uses: statens-pensjonskasse/gha-create-signed-commit@7b9e477ae72b66627fb37db6b841f0e31d3d965e # v0.1.5
+        uses: statens-pensjonskasse/gha-create-signed-commit@0f4c810b8146c776b2dbbf381e4d8de796657814 # v0.1.9
         with:
           # GITHUB_TOKEN for commit, push, deploy - has rights to write this repo and its packages, but not rights to read org packages
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -137,7 +137,7 @@ jobs:
         with:
           ref: ${{ needs.build.outputs.commit-sha }}
       # setup-node writes .npmrc with registry and auth for npm publish
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ inputs.node-version }}
           registry-url: ${{ inputs.npm-registry-url }}
